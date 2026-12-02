@@ -33,6 +33,7 @@ v()    { local n="$1"; printf '%s' "${!n-}"; }
 BS='\'; SQ="'"
 
 re_ident='^[A-Za-z0-9_]+$'
+re_table='^[A-Za-z0-9_-]+$'  # table names only; SQL identifiers are double-quoted downstream
 re_host='^[A-Za-z0-9._:-]+$'
 re_path='^[A-Za-z0-9_./*{}:@+=-]+$'
 re_port='^[0-9]{1,5}$'
@@ -92,8 +93,8 @@ parse_tables() {
     for it in "${items[@]}"; do
         [ -n "$it" ] || continue
         if [[ "$it" == *=* ]]; then s="${it%%=*}"; t="${it#*=}"; else s="$it"; t="$it"; fi
-        check_re "table name '$s'" "$s" "$re_ident"
-        check_re "table name '$t'" "$t" "$re_ident"
+        check_re "table name '$s'" "$s" "$re_table"
+        check_re "table name '$t'" "$t" "$re_table"
         SRC_T+=("$s"); TGT_T+=("$t")
     done
     [ "${#SRC_T[@]}" -gt 0 ] || die "TABLES is empty"
@@ -578,7 +579,7 @@ csv_discover() { # fills CSV_ALL with lines  table|from|to|path  for every data 
     CSV_ALL=""
     while IFS= read -r -d '' f; do
         [ "$(basename "$f")" != _manifest.csv ] || continue
-        if [[ "$f" == *'|'* ]] || ! info="$(csv_parse_name "$f")" || ! [[ "${info%%|*}" =~ $re_ident ]]; then
+        if [[ "$f" == *'|'* ]] || ! info="$(csv_parse_name "$f")" || ! [[ "${info%%|*}" =~ $re_table ]]; then
             echo "ERROR: the file does not follow the pattern <TABLE>_<YYYY-MM-DD_HH_MM_SS>__to__<YYYY-MM-DD_HH_MM_SS>.csv[.gz]: $f" >&2
             bad=$((bad+1)); continue
         fi
@@ -972,9 +973,9 @@ validate_config() {
     check_re TIMEZONE "$TIMEZONE" '^[A-Za-z0-9_/+-]+$'
     local e; for e in ${TABLE_TIME_COLUMNS//,/ }; do
         [[ "$e" == *:* ]] || die "TABLE_TIME_COLUMNS entry '$e' must look like TABLE:COLUMN"
-        check_re "TABLE_TIME_COLUMNS table" "${e%%:*}" "$re_ident"; check_re "TABLE_TIME_COLUMNS column" "${e#*:}" "$re_ident"
+        check_re "TABLE_TIME_COLUMNS table" "${e%%:*}" "$re_table"; check_re "TABLE_TIME_COLUMNS column" "${e#*:}" "$re_ident"
     done
-    for e in ${FULL_COPY_TABLES//,/ }; do check_re "FULL_COPY_TABLES entry" "$e" "$re_ident"; done
+    for e in ${FULL_COPY_TABLES//,/ }; do check_re "FULL_COPY_TABLES entry" "$e" "$re_table"; done
     PERIOD_AUTO_FROM=no; PERIOD_AUTO_TO=no
     if [ "$(printf '%s' "$PERIOD_FROM" | tr 'A-Z' 'a-z')" = auto ]; then PERIOD_AUTO_FROM=yes; fi
     if [ "$(printf '%s' "$PERIOD_TO" | tr 'A-Z' 'a-z')" = auto ]; then PERIOD_AUTO_TO=yes; fi
