@@ -39,6 +39,9 @@ parse_tables
 eq "3 tables"              3 "${#SRC_T[@]}"
 eq "mapped target"         "KPI_B_NEW" "${TGT_T[1]}"
 eq "same name"             "KPI_C" "${TGT_T[2]}"
+TABLES='KPI_MOCN_QRLY_CELL_NB-IoT_ERS=KPI_MOCN_QRLY_CELL_NB-IoT_HW'; parse_tables
+eq "hyphenated source mapping" "KPI_MOCN_QRLY_CELL_NB-IoT_ERS" "${SRC_T[0]}"
+eq "hyphenated target mapping" "KPI_MOCN_QRLY_CELL_NB-IoT_HW" "${TGT_T[0]}"
 TABLES='A;DROP'; fails "bad table name refused" parse_tables
 TABLES=''; fails "empty list refused" parse_tables
 
@@ -52,6 +55,7 @@ in_list T9 "T1,T2" && bad "in_list no" 1 0 || ok "in_list no"
 echo "validation"
 fails "bad host"           check_re host 'a b;c' "$re_host"
 fails "bad identifier"     check_re ident 'a-b' "$re_ident"
+fails "table: SQL punctuation refused" check_re table 'A;DROP' "$re_table"
 check_re ident KPI_NS_QRLY_CELL_5G_ERS_P "$re_ident" && ok "table ident ok" || bad "table ident ok" 0 1
 
 echo "decide_tables"
@@ -74,6 +78,8 @@ FULL_COPY_TABLES=""
 FULL_COPY_TABLES="T3"
 
 echo "generated SQL"
+SOURCE_TYPE=postgres; TARGET_TYPE=postgres; SOURCE_SCHEMA=gsb_data_kpi_base; TARGET_SCHEMA=gsb_data_kpi_base
+has "hyphenated table quoted in target SQL" 'tgt."gsb_data_kpi_base"."KPI_MOCN_QRLY_CELL_NB-IoT_ERS"' "$(tbl_expr TARGET KPI_MOCN_QRLY_CELL_NB-IoT_ERS)"
 TIMEZONE=UTC
 SOURCE_TYPE=postgres; TARGET_TYPE=postgres
 SOURCE_HOST=10.0.0.1; SOURCE_PORT=5432; SOURCE_DB=gsb; SOURCE_USER=postgres; SOURCE_SCHEMA=gsb_data_prd; SOURCE_PASSWORD_ENV=""
@@ -205,6 +211,7 @@ N1='/x/NODE_EPNGU/KPI_NS_QRLY_NODE_EPNGU_ERS_P_2026-10-25_00_00_00__to__2026-10-
 eq  "parse: .csv.gz name" "KPI_NS_QRLY_NODE_EPNGU_ERS_P|2026-10-25 00:00:00|2026-10-25 01:00:00" "$(csv_parse_name "$N1")"
 eq  "parse: plain .csv name" "KPI_A|2026-10-25 03:00:00|2026-10-25 03:15:00" "$(csv_parse_name KPI_A_2026-10-25_03_00_00__to__2026-10-25_03_15_00.csv)"
 fails "parse: no time range"     csv_parse_name KPI_A.csv.gz
+eq "parse: NB-IoT name" "KPI_MOCN_QRLY_CELL_NB-IoT_ERS|2026-12-01 20:00:00|2026-12-01 20:30:00" "$(csv_parse_name KPI_MOCN_QRLY_CELL_NB-IoT_ERS_2026-12-01_20_00_00__to__2026-12-01_20_30_00.csv.gz)"
 fails "parse: the manifest"      csv_parse_name _manifest.csv
 fails "parse: other extension"   csv_parse_name KPI_A_2026-10-25_00_00_00__to__2026-10-25_01_00_00.txt
 
@@ -218,6 +225,12 @@ eq  "gaps: the start is missing"  "no file for $W0 to $W1" "$(gaps "$W1|$W2" "$W
 has "gaps: overlapping files"     "two files overlap" "$(gaps "$W0|$W2" "$W1|$W3" "$W3|$W4")"
 eq  "gaps: nothing at all"        "no file for $W0 to $W4" "$(gaps)"
 
+X="$(mktemp -d)"; CSV_DIR="$X"; CSV_ALL=""
+NB='KPI_MOCN_QRLY_CELL_NB-IoT_ERS'
+: >"$X/${NB}_2026-12-01_20_00_00__to__2026-12-01_20_30_00.csv.gz"
+if csv_discover; then ok "csv: hyphenated file discovered"; else bad "csv: hyphenated file discovered" accepted rejected; fi
+has "csv: exact NB-IoT table preserved" "$NB|2026-12-01 20:00:00|2026-12-01 20:30:00|" "$CSV_ALL"
+rm -rf "$X"
 SOURCE_TYPE=csv; SOURCE_CSV_PATH=/data/export_nonstd.zip
 eq  "csv: fingerprint"            "csv:/data/export_nonstd.zip" "$(side_fingerprint SOURCE)"
 eq  "csv: nothing to attach"      "" "$(duck_attach SOURCE yes)"
