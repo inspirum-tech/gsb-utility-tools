@@ -1,0 +1,6 @@
+table,vendor,status,csv_file,source_rows,csv_rows,kept_columns,plmn_columns,dropped_k_columns,seconds,detail
+KPI_MOCN_QRLY_CELL_5G_ERS_NEW_P,ERS,OK,PLMN_ERS_KPI_MOCN_QRLY_CELL_5G_ERS_NEW_P_20251220T000000Z_20261024T153000Z.csv,286959,286959,6,132,62,3.0,"row count, header, non-NULL count per column, SUM per numeric column"
+KPI_MOCN_QRLY_CELL_5G_NSN_NEW_P,NSN,OK,PLMN_NSN_KPI_MOCN_QRLY_CELL_5G_NSN_NEW_P_20251220T000000Z_20261024T153000Z.csv,4520,4520,6,116,0,0.5,"row count, header, non-NULL count per column, SUM per numeric column"
+KPI_MOCN_QRLY_CELL_LTE_ERS_NEW_P,ERS,OK,PLMN_ERS_KPI_MOCN_QRLY_CELL_LTE_ERS_NEW_P_20251220T000000Z_20261024T153000Z.csv,330815,330815,6,100,99,2.7,"row count, header, non-NULL count per column, SUM per numeric column"
+KPI_MOCN_QRLY_CELL_LTE_HW_NEW_P,HW,OK,PLMN_HW_KPI_MOCN_QRLY_CELL_LTE_HW_NEW_P_20251220T000000Z_20261024T153000Z.csv,17798,17798,6,152,0,0.7,"row count, header, non-NULL count per column, SUM per numeric column"
+KPI_MOCN_QRLY_CELL_LTE_NSN_NEW_P,NSN,OK,PLMN_NSN_KPI_MOCN_QRLY_CELL_LTE_NSN_NEW_P_20251220T000000Z_20261024T153000Z.csv,4520,4520,6,80,0,0.5,"row count, header, non-NULL count per column, SUM per numeric column"

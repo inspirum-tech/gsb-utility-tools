@@ -1,0 +1,25 @@
+2026-12-07T05:53:06Z INFO  config C:/Users/Pramudi/AppData/Local/Temp/claude/s/373989977400/scratchpad/out-final.properties
+2026-12-07T05:53:06Z INFO  output directory C:\Users\Pramudi\AppData\Local\Temp\claude\s\373989977400\scratchpad\out-final
+2026-12-07T05:53:06Z INFO  duckdb CLI: v2.0.1 (Cyanoptera) 8d78114e90
+2026-12-07T05:53:06Z INFO  PERIOD_START_TIME window (UTC, both ends inclusive): 2025-12-20 00:00:00 .. 2026-10-24 15:30:00
+2026-12-07T05:53:15Z INFO  gsb_data.KPI_DEFINITION_V2: 580 MOCN PLMN KPI definitions (KPI_NAME LIKE '%_PLMN_%' AND APPLICATION LIKE '%MOCN%')
+2026-12-07T05:53:15Z INFO  5 table(s) to export for vendors ['ERS', 'HW', 'NSN']: KPI_MOCN_QRLY_CELL_5G_ERS_NEW_P, KPI_MOCN_QRLY_CELL_5G_NSN_NEW_P, KPI_MOCN_QRLY_CELL_LTE_ERS_NEW_P, KPI_MOCN_QRLY_CELL_LTE_HW_NEW_P, KPI_MOCN_QRLY_CELL_LTE_NSN_NEW_P
+2026-12-07T05:53:15Z INFO  gsb.gsb_data_kpi_pivot_dev: 6 table(s) in the catalog
+2026-12-07T05:53:15Z INFO  KPI_MOCN_QRLY_CELL_5G_ERS_NEW_P: 200 columns in the table -> 6 kept as they are, 132 PLMN KPI columns renamed, 62 non-PLMN K_ columns left out
+2026-12-07T05:53:18Z INFO  KPI_MOCN_QRLY_CELL_5G_ERS_NEW_P: written PLMN_ERS_KPI_MOCN_QRLY_CELL_5G_ERS_NEW_P_20251220T000000Z_20261024T153000Z.csv (258.4 MiB) in 3.0s
+2026-12-07T05:53:18Z INFO  KPI_MOCN_QRLY_CELL_5G_ERS_NEW_P: VALIDATED 286,959 rows, 138 columns (row count, header, non-NULL count per column, SUM per numeric column)
+2026-12-07T05:53:18Z INFO  KPI_MOCN_QRLY_CELL_5G_NSN_NEW_P: 122 columns in the table -> 6 kept as they are, 116 PLMN KPI columns renamed, 0 non-PLMN K_ columns left out
+2026-12-07T05:53:18Z INFO  KPI_MOCN_QRLY_CELL_5G_NSN_NEW_P: written PLMN_NSN_KPI_MOCN_QRLY_CELL_5G_NSN_NEW_P_20251220T000000Z_20261024T153000Z.csv (3.4 MiB) in 0.5s
+2026-12-07T05:53:18Z INFO  KPI_MOCN_QRLY_CELL_5G_NSN_NEW_P: VALIDATED 4,520 rows, 122 columns (row count, header, non-NULL count per column, SUM per numeric column)
+2026-12-07T05:53:18Z INFO  KPI_MOCN_QRLY_CELL_LTE_ERS_NEW_P: 205 columns in the table -> 6 kept as they are, 100 PLMN KPI columns renamed, 99 non-PLMN K_ columns left out
+2026-12-07T05:53:21Z INFO  KPI_MOCN_QRLY_CELL_LTE_ERS_NEW_P: written PLMN_ERS_KPI_MOCN_QRLY_CELL_LTE_ERS_NEW_P_20251220T000000Z_20261024T153000Z.csv (234.9 MiB) in 2.7s
+2026-12-07T05:53:21Z INFO  KPI_MOCN_QRLY_CELL_LTE_ERS_NEW_P: VALIDATED 330,815 rows, 106 columns (row count, header, non-NULL count per column, SUM per numeric column)
+2026-12-07T05:53:21Z INFO  KPI_MOCN_QRLY_CELL_LTE_HW_NEW_P: 158 columns in the table -> 6 kept as they are, 152 PLMN KPI columns renamed, 0 non-PLMN K_ columns left out
+2026-12-07T05:53:22Z INFO  KPI_MOCN_QRLY_CELL_LTE_HW_NEW_P: written PLMN_HW_KPI_MOCN_QRLY_CELL_LTE_HW_NEW_P_20251220T000000Z_20261024T153000Z.csv (17.6 MiB) in 0.7s
+2026-12-07T05:53:22Z INFO  KPI_MOCN_QRLY_CELL_LTE_HW_NEW_P: VALIDATED 17,798 rows, 158 columns (row count, header, non-NULL count per column, SUM per numeric column)
+2026-12-07T05:53:22Z INFO  KPI_MOCN_QRLY_CELL_LTE_NSN_NEW_P: 86 columns in the table -> 6 kept as they are, 80 PLMN KPI columns renamed, 0 non-PLMN K_ columns left out
+2026-12-07T05:53:22Z INFO  KPI_MOCN_QRLY_CELL_LTE_NSN_NEW_P: written PLMN_NSN_KPI_MOCN_QRLY_CELL_LTE_NSN_NEW_P_20251220T000000Z_20261024T153000Z.csv (2.4 MiB) in 0.5s
+2026-12-07T05:53:22Z INFO  KPI_MOCN_QRLY_CELL_LTE_NSN_NEW_P: VALIDATED 4,520 rows, 86 columns (row count, header, non-NULL count per column, SUM per numeric column)
+2026-12-07T05:53:22Z INFO  summary: 5/5 table(s) exported and validated, 644,612 rows, 0 warning(s), 0 error(s), 7 duckdb call(s), 16s
+2026-12-07T05:53:22Z INFO  summary file C:\Users\Pramudi\AppData\Local\Temp\claude\s\373989977400\scratchpad\out-final\_EXPORT_SUMMARY.csv
+2026-12-07T05:53:22Z INFO  RESULT: SUCCESS
