@@ -191,7 +191,9 @@ in a particular order.
 
 | Symptom | Cause / fix |
 |---|---|
-| `Extension "ducklake" not found` | the extension is not installed on that host; install it from a host with internet access, or copy `~/.duckdb/extensions`, or set `duckdb_extension_directory` |
+| `Extension "ducklake" not found` | the extensions are not in `~/.duckdb/extensions` on that host. Find the shared folder (`ls /apps/moosefs/mount/software/duckdb/extension`) and set `duckdb_extension_directory` to it |
+| the run prints the output directory and then hangs | `duckdb_cli` points at a wrapper script. UAT's `run.sh` ignores its arguments and opens an interactive shell. Point `duckdb_cli` at the duckdb **binary** instead |
+| the run hangs before `duckdb CLI:` appears | `duckdb_temp_directory` is on a network path or one you cannot create. Put it on local disk (`/tmp/...`) or leave it empty |
 | `DATA_PATH parameter ... does not match existing data path` | `ducklake_data_path` is set and differs from the catalog's own value — leave it empty |
 | `no rows came back from KPI_DEFINITION_V2` | wrong `kpidef_*` connection, schema or table |
 | `MISSING_TABLE` | the family's pivot table does not exist in `pivot_schema`: check `additional_context` and `pivot_schema` against that environment's transformer config |
